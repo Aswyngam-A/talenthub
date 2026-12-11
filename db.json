@@ -1,0 +1,128 @@
+{
+  "jobs": [
+    {
+      "id": "1",
+      "title": "Développeur Front-End Angular",
+      "company": "Nexalis",
+      "location": "Paris",
+      "contractType": "CDI",
+      "workMode": "Hybride",
+      "salaryMin": 45000,
+      "salaryMax": 55000,
+      "description": "Au sein d'une équipe produit de huit personnes, vous faites évoluer notre plateforme SaaS de gestion de flottes utilisée par plus de 300 entreprises. Vous travaillez main dans la main avec le design et le back-end, de la conception à la mise en production.",
+      "requirements": [
+        "3 ans d'expérience minimum sur Angular",
+        "Maîtrise de TypeScript et de RxJS",
+        "Habitude des tests unitaires",
+        "Sensibilité à l'accessibilité web"
+      ],
+      "tags": ["Angular", "TypeScript", "RxJS", "SCSS"],
+      "publishedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Product Designer UX/UI",
+      "company": "Maison Verdane",
+      "location": "Lyon",
+      "contractType": "CDI",
+      "workMode": "Sur site",
+      "salaryMin": 40000,
+      "salaryMax": 48000,
+      "description": "Vous concevez les parcours d'achat de notre e-shop de mobilier artisanal, de la recherche utilisateur aux maquettes haute fidélité. Vous animez les ateliers avec les équipes métier et faites vivre notre design system.",
+      "requirements": [
+        "Portfolio présentant des projets e-commerce",
+        "Maîtrise de Figma et des design systems",
+        "Expérience en tests utilisateurs",
+        "Anglais professionnel"
+      ],
+      "tags": ["Figma", "UX Research", "Design System"],
+      "publishedAt": "2026-11-28T10:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Développeur Full-Stack Java / Angular",
+      "company": "Banque Aurelis",
+      "location": "Nantes",
+      "contractType": "CDD",
+      "workMode": "Hybride",
+      "salaryMin": 42000,
+      "salaryMax": 50000,
+      "description": "CDD de 12 mois pour accompagner la refonte de l'espace client particuliers. Vous développez des API Spring Boot et les écrans Angular associés, dans une équipe agile de dix personnes.",
+      "requirements": [
+        "Expérience sur Java 17+ et Spring Boot",
+        "Pratique d'Angular en production",
+        "Connaissance des bases SQL",
+        "Rigueur sur la qualité du code"
+      ],
+      "tags": ["Java", "Spring Boot", "Angular", "PostgreSQL"],
+      "publishedAt": "2026-11-25T08:15:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Stage Développeur Web",
+      "company": "Studio Kerlan",
+      "location": "Rennes",
+      "contractType": "Stage",
+      "workMode": "Sur site",
+      "salaryMin": 7200,
+      "salaryMax": 7200,
+      "description": "Stage de six mois dans une agence web de quinze personnes. Vous participez au développement de sites et d'applications pour nos clients du secteur culturel, encadré par un développeur senior.",
+      "requirements": [
+        "Formation Bac+4/5 en informatique",
+        "Bases solides en HTML, CSS et JavaScript",
+        "Curiosité pour les frameworks modernes",
+        "Disponible à partir de février 2027"
+      ],
+      "tags": ["HTML", "CSS", "JavaScript", "Angular"],
+      "publishedAt": "2026-12-03T14:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Développeuse ou Développeur Front-End en alternance",
+      "company": "Mobilis Santé",
+      "location": "Bordeaux",
+      "contractType": "Alternance",
+      "workMode": "Hybride",
+      "salaryMin": 14000,
+      "salaryMax": 18000,
+      "description": "Alternance de deux ans pour rejoindre l'équipe qui développe notre application de prise de rendez-vous médicaux. Vous montez en compétence sur Angular et les bonnes pratiques d'accessibilité.",
+      "requirements": [
+        "Inscription en école ou formation en alternance",
+        "Premières bases en TypeScript",
+        "Goût pour le travail en équipe",
+        "Rythme compatible trois semaines en entreprise par mois"
+      ],
+      "tags": ["Angular", "TypeScript", "Accessibilité"],
+      "publishedAt": "2026-11-30T11:45:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Consultant DevOps Freelance",
+      "company": "Altimea Conseil",
+      "location": "Toulouse",
+      "contractType": "Freelance",
+      "workMode": "Télétravail",
+      "salaryMin": 60000,
+      "salaryMax": 75000,
+      "description": "Mission de six mois renouvelable pour industrialiser les déploiements d'une plateforme logistique. Vous mettez en place les pipelines CI/CD et l'infrastructure as code sur AWS.",
+      "requirements": [
+        "5 ans d'expérience en DevOps",
+        "Maîtrise de Terraform et de Kubernetes",
+        "Expérience de GitLab CI",
+        "Certification AWS appréciée"
+      ],
+      "tags": ["AWS", "Terraform", "Kubernetes", "CI/CD"],
+      "publishedAt": "2026-11-20T16:20:00.000Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "1",
+      "jobId": "1",
+      "fullName": "Camille Laurent",
+      "email": "camille.laurent@example.com",
+      "coverLetter": "Développeuse Angular depuis quatre ans, je souhaite rejoindre une équipe produit qui soigne la qualité et l'accessibilité.",
+      "createdAt": "2026-12-02T18:05:00.000Z"
+    }
+  ]
+}
