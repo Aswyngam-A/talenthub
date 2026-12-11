@@ -1,0 +1,21 @@
+$variants: (
+  cyan: var(--color-tag-cyan),
+  blue: var(--color-tag-blue),
+  green: var(--color-tag-green),
+);
+
+:host {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--text-small-size);
+  font-weight: var(--weight-medium);
+  line-height: var(--text-small-line);
+}
+
+@each $name, $color in $variants {
+  :host(.tag--#{$name}) {
+    background: $color;
+  }
+}

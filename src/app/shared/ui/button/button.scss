@@ -1,0 +1,74 @@
+$min-height: 2.75rem; // 44px tap target on phones
+$spinner-border: 2px;
+
+// The host is the native <button> itself.
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: $min-height;
+  padding: var(--space-3) var(--space-6);
+  // Same border on every variant so they share one size.
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--text-button-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--text-button-line);
+  cursor: pointer;
+}
+
+:host(.button--primary) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-primary);
+}
+
+:host(.button--primary:hover:not(:disabled)) {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+}
+
+:host(.button--secondary) {
+  border-color: var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+}
+
+:host(.button--secondary:hover:not(:disabled)) {
+  background: var(--color-surface-tint);
+}
+
+:host(:disabled) {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+// After :disabled so a loading button shows "progress", not "not allowed".
+:host([aria-busy='true']) {
+  cursor: progress;
+}
+
+// Border colour follows the text, so it fits both variants.
+.button__spinner {
+  width: 1em;
+  height: 1em;
+  border: $spinner-border solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: button-spin 0.7s linear infinite;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button__spinner {
+    animation-duration: 2s;
+  }
+}

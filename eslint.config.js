@@ -31,7 +31,8 @@ module.exports = defineConfig([
       '@angular-eslint/component-selector': [
         'error',
         {
-          type: 'element',
+          // Attribute allowed for components that enhance a native element, e.g. button[app-button].
+          type: ['element', 'attribute'],
           prefix: 'app',
           style: 'kebab-case',
         },
