@@ -7,4 +7,8 @@ export const routes: Routes = [
     // Lazy: the page code is downloaded only when the route is visited.
     loadComponent: () => import('./features/jobs/jobs-page/jobs-page').then((m) => m.JobsPage),
   },
+  {
+    path: 'jobs/:id',
+    loadComponent: () => import('./features/jobs/job-detail/job-detail').then((m) => m.JobDetail),
+  },
 ];

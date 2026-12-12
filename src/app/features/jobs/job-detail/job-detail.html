@@ -1,0 +1,49 @@
+<section class="job-detail">
+  <a class="job-detail__back" routerLink="/jobs">Retour aux offres</a>
+
+  @let current = state();
+  @if (current.status === 'loading') {
+    <p class="job-detail__message" role="status">Chargement de l'offre…</p>
+  } @else if (current.status === 'notFound') {
+    <p class="job-detail__message" role="status">Offre introuvable.</p>
+  } @else if (current.status === 'error') {
+    <p class="job-detail__message" role="alert">
+      Impossible de charger l'offre. Réessayez plus tard.
+    </p>
+  } @else {
+    @let job = current.job;
+    <app-card class="job-detail__card">
+      <header class="job-detail__header">
+        <h1 class="job-detail__title">{{ job.title }}</h1>
+        <p class="job-detail__meta">{{ job.company }} · {{ job.location }}</p>
+        <div class="job-detail__facts">
+          <app-tag variant="blue">{{ job.contractType }}</app-tag>
+          <app-tag variant="green">{{ job.workMode }}</app-tag>
+          <span class="job-detail__salary">{{ formatSalary(job.salaryMin, job.salaryMax) }}</span>
+          <time class="job-detail__date" [attr.datetime]="job.publishedAt">{{
+            job.publishedAt | date: 'dd/MM/yyyy'
+          }}</time>
+        </div>
+      </header>
+
+      <h2 class="job-detail__heading">Description</h2>
+      <p class="job-detail__text">{{ job.description }}</p>
+
+      <h2 class="job-detail__heading">Profil recherché</h2>
+      <ul class="job-detail__requirements">
+        @for (requirement of job.requirements; track requirement) {
+          <li>{{ requirement }}</li>
+        }
+      </ul>
+
+      <h2 class="job-detail__heading">Compétences</h2>
+      <div class="job-detail__skills">
+        @for (tag of job.tags; track tag) {
+          <app-tag variant="cyan">{{ tag }}</app-tag>
+        }
+      </div>
+
+      <button app-button routerLink="apply">Postuler</button>
+    </app-card>
+  }
+</section>
