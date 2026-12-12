@@ -40,6 +40,11 @@
   }
 }
 
+textarea.field__input {
+  min-height: 9rem;
+  resize: vertical;
+}
+
 .field__error {
   margin: var(--space-2) 0 0;
   color: var(--color-error);

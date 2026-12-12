@@ -1,17 +1,32 @@
 <label class="field__label" [for]="inputId">{{ label() }}</label>
-<input
-  #field
-  class="field__input"
-  [id]="inputId"
-  [type]="type()"
-  [placeholder]="placeholder()"
-  [value]="value()"
-  [disabled]="disabled()"
-  [attr.aria-invalid]="error() ? 'true' : null"
-  [attr.aria-describedby]="error() ? errorId : null"
-  (input)="onInput(field.value)"
-  (blur)="onTouched()"
-/>
+@if (multiline()) {
+  <textarea
+    #area
+    class="field__input"
+    [id]="inputId"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="error() ? errorId : null"
+    (input)="onInput(area.value)"
+    (blur)="onTouched()"
+  ></textarea>
+} @else {
+  <input
+    #field
+    class="field__input"
+    [id]="inputId"
+    [type]="type()"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="error() ? errorId : null"
+    (input)="onInput(field.value)"
+    (blur)="onTouched()"
+  />
+}
 @if (error()) {
   <p class="field__error" [id]="errorId" role="alert">{{ error() }}</p>
 }

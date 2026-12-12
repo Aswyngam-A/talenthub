@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, forwardRef, input, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  forwardRef,
+  input,
+  signal,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export type InputFieldType = 'text' | 'email' | 'tel';
@@ -21,6 +28,8 @@ export class InputField implements ControlValueAccessor {
   readonly label = input.required<string>();
   readonly type = input<InputFieldType>('text');
   readonly placeholder = input('');
+  // A <textarea> for longer text; `type` only applies to the single-line input.
+  readonly multiline = input(false, { transform: booleanAttribute });
   // Wording comes from the page; the field only displays it.
   readonly error = input('');
 

@@ -1,0 +1,56 @@
+<section class="apply">
+  <a class="apply__back" routerLink="/jobs">Retour aux offres</a>
+
+  @let current = job();
+  @if (current.status === 'loading') {
+    <p class="apply__message" role="status">Chargement de l'offre…</p>
+  } @else if (current.status === 'notFound') {
+    <p class="apply__message" role="status">Offre introuvable.</p>
+  } @else if (current.status === 'error') {
+    <p class="apply__message" role="alert">Impossible de charger l'offre. Réessayez plus tard.</p>
+  } @else {
+    <app-card class="apply__card">
+      <header class="apply__header">
+        <h1 class="apply__title">Postuler : {{ current.job.title }}</h1>
+        <p class="apply__meta">{{ current.job.company }} · {{ current.job.location }}</p>
+      </header>
+
+      @if (submitState() === 'sent') {
+        <p class="apply__success" role="status">
+          Candidature envoyée. Merci, nous reviendrons vers vous rapidement.
+        </p>
+      } @else {
+        <!-- novalidate: the browser's own bubbles would hide our messages. -->
+        <form class="apply__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <app-input-field
+            label="Nom complet"
+            formControlName="fullName"
+            [error]="errorMessage('fullName')"
+          />
+          <app-input-field
+            label="Adresse e-mail"
+            type="email"
+            formControlName="email"
+            [error]="errorMessage('email')"
+          />
+          <app-input-field
+            label="Lettre de motivation"
+            multiline
+            formControlName="coverLetter"
+            [error]="errorMessage('coverLetter')"
+          />
+
+          @if (submitState() === 'failed') {
+            <p class="apply__failure" role="alert">
+              L'envoi de votre candidature a échoué. Réessayez.
+            </p>
+          }
+
+          <button app-button type="submit" [loading]="submitState() === 'sending'">
+            Envoyer ma candidature
+          </button>
+        </form>
+      }
+    </app-card>
+  }
+</section>
