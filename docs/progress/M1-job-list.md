@@ -36,14 +36,46 @@
 
 - One link per card: one tab stop and one clear name for screen readers.
 - The focus ring is drawn on the card, because the overlay link fills it.
-- Salary formatted with `Intl.NumberFormat('fr-FR')`; date as `dd/MM/yyyy` in a `<time>` element.
+- Salary formatted with `Intl.NumberFormat('fr-FR')`, one amount when min and max are equal; date as `dd/MM/yyyy` in a `<time>` element.
 - Cards in a row share a height, and the footer sticks to the bottom.
 
 ### Verified
 
 - `ng test` 70 passed, `ng lint` clean, `ng build` OK.
-- Visual check at 375 px and 1280 px comes with the list page.
+- Visual check at 375 px and 1280 px: see the list page below.
 
 ### Concepts
 
 `input.required()`, `computed()`, `RouterLink`, `DatePipe`, `Intl.NumberFormat`, `:has()`, stretched link.
+
+## Job list page
+
+### Built
+
+- `src/app/features/jobs/jobs-page/`: `app-jobs-page` with a labelled search field and the list of `app-job-card`.
+- `src/app/app.routes.ts`: `/` redirects to `/jobs`; `/jobs` is lazy-loaded with `loadComponent`.
+- `src/app/app.routes.spec.ts`: the redirect and the lazy route.
+- `docs/screenshots/job-list-desktop.png` and `job-list-mobile.png`.
+
+### Why
+
+- One `JobsState` value (`loading`, `error`, `ready`) drives the template, so two states can never show together; an empty `ready` list shows the empty message.
+- The pipeline: `valueChanges`, `debounceTime(300)`, `startWith('')`, `distinctUntilChanged()`, `switchMap` to `getJobs`, then `toSignal`.
+- `startWith('')` comes after the debounce, so the first load is immediate, and before `distinctUntilChanged()`, so clearing the field back to empty does not search again.
+- `switchMap` cancels the previous request, so a slow old answer never replaces a newer one.
+- `catchError` is inside `switchMap`, so one failed request does not end the stream; the next search runs.
+- Loading and empty use `role="status"`, the error uses `role="alert"`.
+- Mobile layout: one column on a phone, two from 768 px, three from 1100 px; content centred, up to 72 rem wide.
+- The Figma file has no job list frame, so the layout and the four states are not compared with a frame.
+
+### Verified
+
+- `ng test` 83 passed, `ng lint` clean, `ng build` OK; the page is its own lazy chunk.
+- In the browser with json-server: 6 jobs newest first; searching "lyon" sends one filtered request and shows one card; an unmatched search shows the empty message; with the server stopped the error message shows; one page load makes one request.
+- At 375 px and 1280 px: 1 and 3 columns, cards of equal height in a row.
+- Keyboard: Tab reaches the search field, then each card's link, with a visible ring on the card.
+- No console errors with the server running.
+
+### Concepts
+
+`toSignal`, `FormControl.valueChanges`, `debounceTime`, `distinctUntilChanged`, `switchMap`, `catchError`, `startWith`, `@let`, `@if` / `@else if`, `@for` with `track`, `loadComponent`, `RouterTestingHarness`, CSS grid with media queries.

@@ -20,6 +20,8 @@ export class JobCard {
 
   protected readonly salary = computed(() => {
     const { salaryMin, salaryMax } = this.job();
-    return `${SALARY_FORMAT.format(salaryMin)} – ${SALARY_FORMAT.format(salaryMax)} €`;
+    // A fixed salary (internships) shows one amount, not "7 200 – 7 200".
+    const amounts = salaryMin === salaryMax ? [salaryMin] : [salaryMin, salaryMax];
+    return `${amounts.map((amount) => SALARY_FORMAT.format(amount)).join(' – ')} €`;
   });
 }

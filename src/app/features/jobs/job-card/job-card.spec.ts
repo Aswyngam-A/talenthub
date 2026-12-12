@@ -19,10 +19,10 @@ const JOB: Job = {
 };
 
 describe('JobCard', () => {
-  async function setup() {
+  async function setup(job: Job = JOB) {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(JobCard);
-    fixture.componentRef.setInput('job', JOB);
+    fixture.componentRef.setInput('job', job);
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
     return { root, text: root.textContent ?? '' };
@@ -52,6 +52,12 @@ describe('JobCard', () => {
     const { text } = await setup();
     // `\s` also matches the non-breaking spaces used by French number formatting.
     expect(text).toMatch(/45\s000\s–\s55\s000\s€/);
+  });
+
+  it('shows one amount when the salary is fixed', async () => {
+    const { text } = await setup({ ...JOB, salaryMin: 7200, salaryMax: 7200 });
+    expect(text).toMatch(/7\s200\s€/);
+    expect(text).not.toContain('–');
   });
 
   it('shows the publication date', async () => {

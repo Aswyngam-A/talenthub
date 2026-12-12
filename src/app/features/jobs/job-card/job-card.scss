@@ -1,5 +1,7 @@
 :host {
   display: block;
+  // Fills its grid cell, so cards in a row share one height.
+  height: 100%;
 }
 
 .job-card {

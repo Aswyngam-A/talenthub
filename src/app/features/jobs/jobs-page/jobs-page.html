@@ -1,0 +1,24 @@
+<section class="jobs">
+  <h1 class="jobs__title">Offres d'emploi</h1>
+
+  <app-input-field
+    label="Rechercher une offre"
+    placeholder="Titre, entreprise ou ville"
+    [formControl]="search"
+  />
+
+  @let current = state();
+  @if (current.status === 'loading') {
+    <p class="jobs__message" role="status">Chargement des offres…</p>
+  } @else if (current.status === 'error') {
+    <p class="jobs__message" role="alert">Impossible de charger les offres. Réessayez plus tard.</p>
+  } @else if (current.jobs.length === 0) {
+    <p class="jobs__message" role="status">Aucune offre ne correspond à votre recherche.</p>
+  } @else {
+    <ul class="jobs__list">
+      @for (job of current.jobs; track job.id) {
+        <li><app-job-card [job]="job" /></li>
+      }
+    </ul>
+  }
+</section>

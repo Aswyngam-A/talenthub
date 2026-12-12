@@ -1,0 +1,56 @@
+$content-max-width: 72rem;
+$search-max-width: 32rem;
+$tablet: 48rem; // 768px
+$desktop: 68.75rem; // 1100px
+
+:host {
+  display: block;
+}
+
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  box-sizing: border-box;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
+
+  @media (min-width: $tablet) {
+    padding: var(--space-12) var(--space-8);
+  }
+}
+
+.jobs__title {
+  margin: 0;
+  font-size: var(--text-h1-size);
+  font-weight: var(--weight-bold);
+  line-height: var(--text-h1-line);
+}
+
+app-input-field {
+  width: 100%;
+  max-width: $search-max-width;
+}
+
+.jobs__message {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.jobs__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: $desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
