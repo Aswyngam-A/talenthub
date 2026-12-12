@@ -1,0 +1,84 @@
+:host {
+  display: block;
+}
+
+.job-card {
+  // Anchors the link overlay below.
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  transition: box-shadow 150ms ease;
+
+  &:hover {
+    box-shadow: var(--shadow-primary);
+  }
+
+  // The overlay is the link's focus target, so the ring goes on the card.
+  &:has(.job-card__link:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.job-card__title {
+  margin: 0;
+  font-size: var(--text-h3-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--text-h3-line);
+}
+
+.job-card__link {
+  color: var(--color-text);
+  text-decoration: none;
+
+  // Stretches the link over the whole card.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.job-card__meta {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.job-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.job-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  // Pushes the footer to the bottom when cards in a row differ in height.
+  margin-top: auto;
+}
+
+.job-card__salary {
+  font-weight: var(--weight-semibold);
+}
+
+.job-card__date {
+  color: var(--color-text-muted);
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-card {
+    transition: none;
+  }
+}

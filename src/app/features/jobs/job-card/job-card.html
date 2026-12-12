@@ -1,0 +1,16 @@
+<app-card class="job-card">
+  <h2 class="job-card__title">
+    <a class="job-card__link" [routerLink]="['/jobs', job().id]">{{ job().title }}</a>
+  </h2>
+  <p class="job-card__meta">{{ job().company }} · {{ job().location }}</p>
+  <div class="job-card__tags">
+    <app-tag variant="blue">{{ job().contractType }}</app-tag>
+    <app-tag variant="green">{{ job().workMode }}</app-tag>
+  </div>
+  <div class="job-card__footer">
+    <span class="job-card__salary">{{ salary() }}</span>
+    <time class="job-card__date" [attr.datetime]="job().publishedAt">{{
+      job().publishedAt | date: 'dd/MM/yyyy'
+    }}</time>
+  </div>
+</app-card>
