@@ -2,6 +2,8 @@
 
 TalentHub is a front-end HR platform where candidates search job offers, read them and apply, with an AI assistant that tells them whether a job fits their resume.
 
+**Live demo: https://aswyngam-a.github.io/talenthub/**
+
 It is built with Angular 22 (standalone components, signals, zoneless, OnPush). The AI is mocked and the back end is fake: nothing here needs an API key or a server.
 
 ## Scope: the candidate journey
@@ -74,7 +76,7 @@ npm run build
 
 ### Production build
 
-`npm run build` replaces `src/environments/environment.ts` with `environment.production.ts`, which adds an HTTP interceptor (`src/app/core/fake-backend/`) that answers every call meant for json-server from `db.json` itself, with a short delay. The built app therefore runs on any static host with no server behind it. Applications sent from the form are accepted but not stored.
+`npm run build` replaces `src/environments/environment.ts` with `environment.production.ts`, which adds an HTTP interceptor (`src/app/core/fake-backend/`) that answers every call meant for json-server from `db.json` itself, with a short delay. The built app therefore runs on any static host with no server behind it; the demo above is deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. Applications sent from the form are accepted but not stored.
 
 ## Next steps
 
