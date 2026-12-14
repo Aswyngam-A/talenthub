@@ -45,3 +45,6 @@ Thumbs.db
 
 # Private working rules
 CLAUDE.local.md
+
+# Editor settings
+.zed/
