@@ -43,6 +43,13 @@
         }
       </div>
 
+      <!-- The match code is downloaded only when the candidate asks the question. -->
+      @defer (on interaction) {
+        <app-job-match class="job-detail__match" [job]="job" />
+      } @placeholder {
+        <button app-button variant="secondary">Ce poste est-il fait pour moi ?</button>
+      }
+
       <button app-button routerLink="apply">Postuler</button>
     </app-card>
   }

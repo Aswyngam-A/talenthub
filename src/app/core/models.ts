@@ -36,3 +36,12 @@ export interface Application {
 
 // What the apply form sends; the server assigns the id.
 export type NewApplication = Omit<Application, 'id'>;
+
+// What the AI answers for one job and one resume.
+export interface MatchResult {
+  // Share of the job's skills found in the resume, from 0 to 100.
+  readonly score: number;
+  readonly matched: readonly string[];
+  readonly missing: readonly string[];
+  readonly summary: string;
+}

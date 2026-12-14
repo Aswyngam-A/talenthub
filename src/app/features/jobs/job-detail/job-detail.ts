@@ -9,11 +9,12 @@ import { Card } from '../../../shared/ui/card/card';
 import { Tag } from '../../../shared/ui/tag/tag';
 import { JobService } from '../job.service';
 import { JobState, loadJob } from '../job-state';
+import { JobMatch } from '../job-match/job-match';
 
 // One job in full; owns loading, not found and error, the service only fetches.
 @Component({
   selector: 'app-job-detail',
-  imports: [Button, Card, Tag, RouterLink, DatePipe],
+  imports: [Button, Card, Tag, RouterLink, DatePipe, JobMatch],
   templateUrl: './job-detail.html',
   styleUrl: './job-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

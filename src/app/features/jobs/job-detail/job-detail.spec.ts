@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Observable, of, Subject, throwError } from 'rxjs';
+import { AiService } from '../../../core/ai/ai.service';
 import { Job } from '../../../core/models';
 import { JobService } from '../job.service';
 import { JobDetail } from './job-detail';
@@ -44,6 +45,7 @@ describe('JobDetail', () => {
           withComponentInputBinding(),
         ),
         { provide: JobService, useValue: { getById } },
+        { provide: AiService, useValue: { matchJob: vi.fn() } },
       ],
     });
   });
@@ -121,6 +123,28 @@ describe('JobDetail', () => {
       expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
         'Product Designer',
       );
+    });
+  });
+
+  describe('match with the resume', () => {
+    const question = (root: HTMLElement) =>
+      Array.from(root.querySelectorAll('button')).find((button) =>
+        button.textContent?.includes('Ce poste est-il fait pour moi ?'),
+      );
+
+    it('offers the question as a button and loads nothing else yet', async () => {
+      const { root } = await open();
+
+      expect(question(root)).toBeDefined();
+      expect(root.querySelector('app-job-match')).toBeNull();
+    });
+
+    it('shows the resume form once the button is clicked', async () => {
+      const { root, settle } = await open();
+      question(root)?.click();
+      await settle();
+
+      expect(root.querySelector('app-job-match input[type="file"]')).not.toBeNull();
     });
   });
 

@@ -1,0 +1,49 @@
+<section class="job-match">
+  <h2 class="job-match__title">Ce poste est-il fait pour moi ?</h2>
+
+  <label class="job-match__label" for="resume">Votre CV (fichier .txt ou .md)</label>
+  <input
+    #resume
+    id="resume"
+    class="job-match__file"
+    type="file"
+    [accept]="acceptedExtensions"
+    (change)="select(resume.files)"
+  />
+
+  @let current = state();
+  @if (current.status === 'analyzing') {
+    <p class="job-match__message" role="status">Analyse en cours…</p>
+  } @else if (current.status === 'invalidFile') {
+    <p class="job-match__message" role="alert">
+      Ce format n'est pas pris en charge. Choisissez un fichier .txt ou .md.
+    </p>
+  } @else if (current.status === 'error') {
+    <p class="job-match__message" role="alert">L'analyse a échoué. Réessayez.</p>
+  } @else if (current.status === 'done') {
+    @let result = current.result;
+    <p class="job-match__score">{{ result.score }} %</p>
+    <div class="job-match__bar" aria-hidden="true">
+      <div class="job-match__bar-fill" [style.width.%]="result.score"></div>
+    </div>
+    <p class="job-match__summary">{{ result.summary }}</p>
+
+    <h3 class="job-match__heading">Compétences trouvées</h3>
+    <div class="job-match__matched job-match__skills">
+      @for (skill of result.matched; track skill) {
+        <app-tag variant="green">{{ skill }}</app-tag>
+      } @empty {
+        <p class="job-match__none">Aucune compétence trouvée.</p>
+      }
+    </div>
+
+    <h3 class="job-match__heading">Compétences manquantes</h3>
+    <div class="job-match__missing job-match__skills">
+      @for (skill of result.missing; track skill) {
+        <app-tag variant="blue">{{ skill }}</app-tag>
+      } @empty {
+        <p class="job-match__none">Aucune compétence manquante.</p>
+      }
+    </div>
+  }
+</section>
